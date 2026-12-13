@@ -1,0 +1,118 @@
+name: Spec update
+
+# The patched spec comes from amalgamated-tools/render-openapi, which re-vendors Render's spec daily
+# and publishes a release when it changes. Every day this checks for a release newer than the one
+# pinned in render-openapi.version and, if there is one, regenerates the client from it and opens
+# (or refreshes) a pull request on the spec-update branch.
+#
+# A PR opened with GITHUB_TOKEN doesn't trigger CI, so this job runs the tests itself and reports
+# the result in the PR body.
+on:
+  schedule:
+    - cron: '0 14 * * *' # daily, 14:00 UTC: two hours after render-openapi's update
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: spec-update
+  cancel-in-progress: false
+
+env:
+  BRANCH: spec-update
+
+# Explicit `bash` adds pipefail, so `cargo test | tee` reports cargo's status rather than tee's.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update:
+    name: Regenerate from the latest render-openapi release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Find the latest release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pinned=$(tr -d '[:space:]' < render-openapi.version)
+          latest=$(gh release view -R amalgamated-tools/render-openapi --json tagName -q .tagName)
+          echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Install the generator
+        if: steps.release.outputs.latest != steps.release.outputs.pinned
+        run: |
+          rustup toolchain install nightly --profile minimal --component rustfmt
+          cargo install cargo-progenitor --version "$(cat Scripts/PROGENITOR_VERSION)" --locked
+
+      - name: Regenerate
+        if: steps.release.outputs.latest != steps.release.outputs.pinned
+        run: |
+          cp openapi-rust.json "$RUNNER_TEMP/old-openapi.json"
+          Scripts/generate-api.sh "${{ steps.release.outputs.latest }}"
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes: render-openapi ${{ steps.release.outputs.pinned }} is the latest release." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test
+        id: test
+        if: steps.diff.outputs.changed == 'true'
+        continue-on-error: true
+        run: cargo test --all-targets 2>&1 | tee "$RUNNER_TEMP/test.log"
+
+      - name: Open or update the pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
+          PINNED: ${{ steps.release.outputs.pinned }}
+          LATEST: ${{ steps.release.outputs.latest }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A && git commit -qm "Regenerate from render-openapi $LATEST"
+          git push -f origin "$BRANCH"
+
+          if [ "$TEST_OUTCOME" = success ]; then
+            result="Passed: $(grep -E '^test result:' "$RUNNER_TEMP/test.log" | grep -c ok) test suites"
+          else
+            result="**Failed.** See the [workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          fi
+          {
+            echo "Regenerates the client from [render-openapi $LATEST](https://github.com/amalgamated-tools/render-openapi/releases/tag/$LATEST), up from $PINNED."
+            echo
+            Scripts/spec-changes.sh "$RUNNER_TEMP/old-openapi.json" openapi-rust.json
+            echo
+            echo "### Files"
+            echo
+            echo '```'
+            git diff --stat HEAD~1
+            echo '```'
+            echo
+            echo "### Tests"
+            echo
+            echo "$result"
+            echo
+            echo "CI doesn't run on PRs opened by this workflow; the result above is from \`cargo test\` in the same job."
+          } > "$RUNNER_TEMP/body.md"
+
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "Regenerate from render-openapi $LATEST" --body-file "$RUNNER_TEMP/body.md"
+          fi
