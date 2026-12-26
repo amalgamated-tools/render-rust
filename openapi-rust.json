@@ -1431,6 +1431,19 @@
           "Disks"
         ],
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/diskSnapshot"
+                  }
+                }
+              }
+            }
+          },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
@@ -1457,19 +1470,6 @@
           },
           "503": {
             "$ref": "#/components/responses/503ServiceUnavailable"
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/diskSnapshot"
-                  }
-                }
-              }
-            }
           }
         }
       }
@@ -1773,6 +1773,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -2058,6 +2061,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
           },
@@ -2148,6 +2154,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
           },
@@ -2201,6 +2210,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
@@ -2270,6 +2282,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
@@ -2361,6 +2376,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
@@ -2835,6 +2853,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
           },
@@ -2885,6 +2906,9 @@
           },
           "402": {
             "$ref": "#/components/responses/402PaymentRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -3071,12 +3095,8 @@
         "tags": [
           "Services"
         ],
-        "requestBody": {
-          "required": false,
-          "content": {}
-        },
         "responses": {
-          "202": {
+          "200": {
             "description": "Cache purge request accepted"
           },
           "400": {
@@ -3084,6 +3104,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -3305,6 +3328,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -4026,8 +4052,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "Created",
+          "200": {
+            "description": "OK. The secret file is created or replaced.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4243,6 +4269,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
@@ -4251,9 +4280,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -4292,15 +4318,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "headers": {
-                      "$ref": "#/components/schemas/header"
-                    }
-                  }
+                  "$ref": "#/components/schemas/header"
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
@@ -4310,9 +4334,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -4374,9 +4395,6 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
-          },
           "410": {
             "$ref": "#/components/responses/410Gone"
           },
@@ -4418,6 +4436,9 @@
           "204": {
             "description": "Header deleted"
           },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
@@ -4426,9 +4447,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -4526,6 +4544,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
@@ -4534,9 +4555,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -4591,9 +4609,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -4655,9 +4670,6 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
-          },
           "410": {
             "$ref": "#/components/responses/410Gone"
           },
@@ -4711,15 +4723,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "headers": {
-                      "$ref": "#/components/schemas/route"
-                    }
-                  }
+                  "$ref": "#/components/schemas/route"
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
@@ -4729,9 +4739,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -4758,6 +4765,9 @@
           "204": {
             "description": "Route deleted"
           },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
@@ -4766,9 +4776,6 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
-          },
-          "406": {
-            "$ref": "#/components/responses/406NotAcceptable"
           },
           "410": {
             "$ref": "#/components/responses/410Gone"
@@ -5591,7 +5598,7 @@
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "Created",
             "content": {
               "application/json": {
@@ -5753,6 +5760,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -5857,6 +5867,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -5957,6 +5970,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -6059,6 +6075,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -6101,8 +6120,14 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -6194,6 +6219,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
           },
@@ -6221,6 +6249,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "406": {
             "$ref": "#/components/responses/406NotAcceptable"
@@ -7154,6 +7185,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -7486,6 +7520,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -7562,6 +7599,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -7644,6 +7684,12 @@
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -7663,6 +7709,9 @@
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "description": "metrics stream not found",
             "content": {
@@ -7672,6 +7721,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -7861,6 +7913,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -8034,6 +8089,9 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -8209,6 +8267,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -8382,6 +8443,9 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -8557,6 +8621,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -8730,6 +8797,9 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -8928,6 +8998,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -9122,6 +9195,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -9274,6 +9350,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -9347,7 +9426,7 @@
         ],
         "responses": {
           "200": {
-            "description": "A successful response",
+            "description": "A successful response. Each time series has a `trafficSource` label\nwhose value is `total`, `http`, `websocket`, `nat` or `privatelink`.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9435,6 +9514,9 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -9600,6 +9682,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -9763,6 +9848,9 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -9928,6 +10016,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -10082,6 +10173,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -10202,6 +10296,9 @@
           },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -10357,6 +10454,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -10477,6 +10577,9 @@
           },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -10599,6 +10702,9 @@
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -10719,6 +10825,9 @@
           },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -10841,6 +10950,9 @@
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -10961,6 +11073,9 @@
           },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -11083,6 +11198,9 @@
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -11204,6 +11322,9 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -11338,6 +11459,9 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -11448,7 +11572,8 @@
                   "items": {
                     "type": "string",
                     "example": "/user/*"
-                  }
+                  },
+                  "nullable": true
                 }
               }
             }
@@ -11459,11 +11584,16 @@
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/503ServiceUnavailable"
           }
-        },
-        "parameters": []
+        }
       }
     },
     "/metrics/task-runs-queued": {
@@ -11592,6 +11722,12 @@
           },
           "400": {
             "$ref": "#/components/responses/400TaskRunMetricsBadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
           },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
@@ -11752,6 +11888,12 @@
           "400": {
             "$ref": "#/components/responses/400TaskRunMetricsBadRequest"
           },
+          "404": {
+            "$ref": "#/components/responses/404NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
           "500": {
             "$ref": "#/components/responses/500InternalServerError"
           }
@@ -11819,6 +11961,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -11870,6 +12015,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -11919,6 +12067,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -11978,6 +12129,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12021,6 +12175,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12071,6 +12228,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12252,6 +12412,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12304,6 +12467,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12354,6 +12520,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12414,6 +12583,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12458,6 +12630,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12509,6 +12684,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12697,6 +12875,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12748,6 +12929,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12797,6 +12981,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12856,6 +13043,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -12899,6 +13089,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -12949,6 +13142,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -13012,6 +13208,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -13385,6 +13584,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -13492,6 +13694,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -13533,8 +13738,15 @@
           }
         },
         "responses": {
-          "202": {
-            "description": "PostgreSQL user created successfully"
+          "201": {
+            "description": "PostgreSQL user created successfully. The response body is an empty object; list the credentials to read the new user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
@@ -13593,7 +13805,7 @@
           "Postgres"
         ],
         "responses": {
-          "200": {
+          "204": {
             "description": "PostgreSQL user deleted"
           },
           "400": {
@@ -13601,6 +13813,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -13708,6 +13923,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -13830,6 +14048,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -13909,6 +14130,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -13985,6 +14209,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14054,6 +14281,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14101,6 +14331,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14151,6 +14384,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14210,6 +14446,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14250,6 +14489,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14300,6 +14542,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14374,6 +14619,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14424,6 +14672,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14453,7 +14704,7 @@
           "Projects & Environments"
         ],
         "summary": "Update environment",
-        "description": "Update the details of the environment with the provided ID.",
+        "description": "Update the details of the environment with the provided ID.\n\nEnabling environment protection or network isolation requires Pro or higher (Professional or higher on legacy pricing).\nRequests that fail this plan check return `403`.\n",
         "operationId": "update-environment",
         "requestBody": {
           "required": true,
@@ -14481,6 +14732,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14511,7 +14765,7 @@
           "Projects & Environments"
         ],
         "summary": "Delete environment",
-        "description": "Delete the environment with the provided ID.\n\nRequires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response.\n\nTo delete a non-empty environment, do one of the following:\n- First move or delete all contained services and other resources.\n- Delete the environment in the [Render Dashboard](https://dashboard.render.com).\n",
+        "description": "Delete the environment with the provided ID.\n\nRequires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response.\n\nA project's last environment can't be deleted: deletion fails with a `409` response. Delete the project instead.\n\nTo delete a non-empty environment, do one of the following:\n- First move or delete all contained services and other resources.\n- Delete the environment in the [Render Dashboard](https://dashboard.render.com).\n",
         "operationId": "delete-environment",
         "responses": {
           "204": {
@@ -14523,8 +14777,14 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/409Conflict"
           },
           "429": {
             "$ref": "#/components/responses/429RateLimit"
@@ -14583,8 +14843,21 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "409": {
+            "description": "The current state of the resource conflicts with this request.\n\n- `default_sandbox_group_not_allowed_in_environment`: The resources include the workspace's default sandbox group, which can't be in an environment. Set another group as the default first.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/429RateLimit"
@@ -14635,6 +14908,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14708,6 +14984,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14756,6 +15035,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14800,6 +15082,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14859,6 +15144,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14899,6 +15187,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -14948,6 +15239,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -14988,14 +15282,24 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "service unlinked from environment group"
+          "200": {
+            "description": "Service unlinked from the environment group. Returns the updated environment group.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/envGroup"
+                }
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/400BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -15044,6 +15348,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -15101,6 +15408,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -15144,6 +15454,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -15192,6 +15505,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -15264,6 +15580,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -15302,6 +15621,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -15958,7 +16280,7 @@
                           }
                         }
                       },
-                      "description": "Services currently linked to this build source."
+                      "description": "Services currently linked to this build source, leaving out PR previews."
                     }
                   }
                 }
@@ -16172,7 +16494,7 @@
                                 }
                               }
                             },
-                            "description": "Services currently linked to this build source."
+                            "description": "Services currently linked to this build source, leaving out PR previews."
                           }
                         }
                       },
@@ -16190,6 +16512,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "429": {
             "$ref": "#/components/responses/429RateLimit"
@@ -16353,7 +16678,7 @@
                           }
                         }
                       },
-                      "description": "Services currently linked to this build source."
+                      "description": "Services currently linked to this build source, leaving out PR previews."
                     }
                   }
                 }
@@ -16365,6 +16690,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -16621,7 +16949,7 @@
                           }
                         }
                       },
-                      "description": "Services currently linked to this build source."
+                      "description": "Services currently linked to this build source, leaving out PR previews."
                     }
                   }
                 }
@@ -16670,6 +16998,16 @@
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
+          },
+          "409": {
+            "description": "Services are still connected to the build source. Disconnect them first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/429RateLimit"
@@ -16841,7 +17179,7 @@
       },
       "post": {
         "summary": "Trigger a build",
-        "description": "Start a new build of the build source at the current HEAD of its\nbranch, even if an up-to-date build already exists.\n\nBy default, all services linked to the build source with autodeploy enabled\nwill be deployed. Use `deploy.serviceScope` to override this and choose specific\nlinked services.\n\nUpdating a build source or its build-time environment (env vars,\nsecret files, env groups) with the REST API does not build it. Call\nthis endpoint after those changes to build them.\n\nOnly `git` build sources can be built.\n",
+        "description": "Start a new build of the build source, even if an up-to-date build\nalready exists. Builds at the current HEAD of the build source's branch\nunless `commitId` is specified.\n\nBy default, all services linked to the build source with autodeploy enabled\nwill be deployed. Use `deploy.serviceScope` to override this and choose specific\nlinked services.\n\nUpdating a build source or its build-time environment (env vars,\nsecret files, env groups) with the REST API does not build it. Call\nthis endpoint after those changes to build them.\n\nOnly `git` build sources can be built.\n",
         "operationId": "trigger-build-source-build",
         "tags": [
           "Build Sources"
@@ -16861,6 +17199,10 @@
                     ],
                     "default": "do_not_clear",
                     "description": "If `clear`, Render clears the build source's build cache before building. This can be useful if you're experiencing issues with your build."
+                  },
+                  "commitId": {
+                    "type": "string",
+                    "description": "The SHA (or Git ref) of a specific commit in the build source's\nrepository to build. Defaults to the latest commit on the build\nsource's branch.\n\nRequires `deploy.serviceScope` to be `none` or `custom`.\n\nIf `commitId` is not the current `HEAD` of the build source's\nbranch, autodeploy is turned off for each service that receives\na deploy from this build.\n"
                   },
                   "deploy": {
                     "type": "object",
@@ -17031,6 +17373,21 @@
                             }
                           },
                           "description": "Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed.\n"
+                        },
+                        "queuedServices": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "serviceId"
+                            ],
+                            "properties": {
+                              "serviceId": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "description": "Services in `deploy.serviceScope` whose deploy waits in the service's queue behind a deploy in progress, because the workspace's overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends.\n"
                         }
                       }
                     }
@@ -17977,8 +18334,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "Created",
+          "200": {
+            "description": "OK. The secret file is created or replaced.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18307,6 +18664,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -18358,6 +18718,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -18442,6 +18805,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -18614,6 +18980,9 @@
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
           "404": {
             "$ref": "#/components/responses/404NotFound"
           },
@@ -18641,6 +19010,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -18727,6 +19099,9 @@
           },
           "401": {
             "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/404NotFound"
@@ -19501,7 +19876,8 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/workflowVersionWithCursor"
-                  }
+                  },
+                  "nullable": true
                 }
               }
             }
@@ -19778,7 +20154,8 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/taskWithCursor"
-                  }
+                  },
+                  "nullable": true
                 }
               }
             }
@@ -20079,6 +20456,7 @@
                     "id",
                     "taskId",
                     "status",
+                    "input",
                     "parentTaskRunId",
                     "rootTaskRunId",
                     "retries",
@@ -20105,6 +20483,15 @@
                         "sleeping"
                       ]
                     },
+                    "results": {
+                      "type": "array",
+                      "items": {},
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Error message if the task run failed."
+                    },
                     "startedAt": {
                       "type": "string",
                       "format": "date-time"
@@ -20112,6 +20499,21 @@
                     "completedAt": {
                       "type": "string",
                       "format": "date-time"
+                    },
+                    "input": {
+                      "description": "Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).",
+                      "oneOf": [
+                        {
+                          "type": "array",
+                          "items": {},
+                          "description": "Positional arguments passed to the task function"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "description": "Named parameters passed to the task function as keyword arguments"
+                        }
+                      ]
                     },
                     "parentTaskRunId": {
                       "type": "string"
@@ -20169,6 +20571,15 @@
                           "completedAt": {
                             "type": "string",
                             "format": "date-time"
+                          },
+                          "error": {
+                            "type": "string",
+                            "description": "Error message if the task attempt failed."
+                          },
+                          "results": {
+                            "type": "array",
+                            "items": {},
+                            "nullable": true
                           }
                         }
                       }
@@ -20261,7 +20672,8 @@
                     },
                     "results": {
                       "type": "array",
-                      "items": {}
+                      "items": {},
+                      "nullable": true
                     },
                     "error": {
                       "type": "string",
@@ -20353,7 +20765,8 @@
                           },
                           "results": {
                             "type": "array",
-                            "items": {}
+                            "items": {},
+                            "nullable": true
                           }
                         }
                       }
@@ -21300,20 +21713,22 @@
                           },
                           "name": {
                             "type": "string",
-                            "description": "For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps."
+                            "description": "The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps."
                           },
                           "type": {
                             "type": "string",
-                            "description": "The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.",
+                            "description": "The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.",
                             "enum": [
                               "inline",
                               "detached",
-                              "sleep"
+                              "sleep",
+                              "signal"
                             ],
                             "x-enum-varnames": [
                               "FlowRunStepTypeInline",
                               "FlowRunStepTypeDetached",
-                              "FlowRunStepTypeSleep"
+                              "FlowRunStepTypeSleep",
+                              "FlowRunStepTypeSignal"
                             ]
                           },
                           "status": {
@@ -21500,20 +21915,22 @@
                     },
                     "name": {
                       "type": "string",
-                      "description": "For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps."
+                      "description": "The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps."
                     },
                     "type": {
                       "type": "string",
-                      "description": "The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep.",
+                      "description": "The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run.",
                       "enum": [
                         "inline",
                         "detached",
-                        "sleep"
+                        "sleep",
+                        "signal"
                       ],
                       "x-enum-varnames": [
                         "FlowRunStepTypeInline",
                         "FlowRunStepTypeDetached",
-                        "FlowRunStepTypeSleep"
+                        "FlowRunStepTypeSleep",
+                        "FlowRunStepTypeSignal"
                       ]
                     },
                     "status": {
@@ -21809,6 +22226,35 @@
                       }
                     }
                   },
+                  "exposedPorts": {
+                    "description": "Ports exposed through public HTTP/WebSocket ingress, not arbitrary TCP forwarding. Each port may appear once, and at most 10 ports may be exposed.\n",
+                    "type": "array",
+                    "maxItems": 10,
+                    "uniqueItems": true,
+                    "items": {
+                      "description": "A single port exposed through public HTTP/WebSocket ingress.",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "protocol",
+                        "port"
+                      ],
+                      "properties": {
+                        "protocol": {
+                          "type": "string",
+                          "enum": [
+                            "tcp"
+                          ],
+                          "description": "The transport protocol. Only TCP is supported."
+                        },
+                        "port": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 65535
+                        }
+                      }
+                    }
+                  },
                   "plan": {
                     "x-go-type": "SandboxPlan",
                     "description": "The compute plan for the sandbox. See `sandboxPlan` for known values.",
@@ -21822,7 +22268,10 @@
                           "1c-2g",
                           "2c-4g",
                           "4c-8g",
-                          "8c-16g"
+                          "8c-16g",
+                          "16c-32g",
+                          "32c-64g",
+                          "32c-128g"
                         ],
                         "x-enum-varnames": [
                           "Starter",
@@ -21831,7 +22280,10 @@
                           "SandboxPlan1c2g",
                           "SandboxPlan2c4g",
                           "SandboxPlan4c8g",
-                          "SandboxPlan8c16g"
+                          "SandboxPlan8c16g",
+                          "SandboxPlan16c32g",
+                          "SandboxPlan32c64g",
+                          "SandboxPlan32c128g"
                         ],
                         "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                       },
@@ -21960,7 +22412,10 @@
                                 "1c-2g",
                                 "2c-4g",
                                 "4c-8g",
-                                "8c-16g"
+                                "8c-16g",
+                                "16c-32g",
+                                "32c-64g",
+                                "32c-128g"
                               ],
                               "x-enum-varnames": [
                                 "Starter",
@@ -21969,7 +22424,10 @@
                                 "SandboxPlan1c2g",
                                 "SandboxPlan2c4g",
                                 "SandboxPlan4c8g",
-                                "SandboxPlan8c16g"
+                                "SandboxPlan8c16g",
+                                "SandboxPlan16c32g",
+                                "SandboxPlan32c64g",
+                                "SandboxPlan32c128g"
                               ],
                               "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                             },
@@ -22065,7 +22523,39 @@
                     },
                     {
                       "type": "object",
-                      "properties": {}
+                      "properties": {
+                        "exposedPorts": {
+                          "description": "The exposed ports and their URLs, present when the workspace can use sandbox ingress.",
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "protocol",
+                              "port",
+                              "url"
+                            ],
+                            "properties": {
+                              "protocol": {
+                                "type": "string",
+                                "enum": [
+                                  "tcp"
+                                ],
+                                "description": "The transport protocol. Only TCP is supported."
+                              },
+                              "port": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 65535
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri",
+                                "description": "The HTTPS URL for the exposed port."
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   ]
                 },
@@ -22087,7 +22577,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid.\n\n- `invalid_snapshot_name`: `snapshotName` is malformed.\n- Both `snapshotId` and `snapshotName` are provided. No error code is returned.\n- `invalid_sandbox_name`: `name` exceeds 64 characters or starts with `sbx-`.\n- `sandbox_group_limit_reached`: The workspace has no default sandbox group and has reached its sandbox group limit.\n- `invalid_sandbox_plan`: The plan is not supported. The error message lists accepted plans.\n- `invalid_timeout_seconds`: A nonzero `timeoutSeconds` is outside the range of 60 to the workspace's maximum, which defaults to 2592000 (30 days).\n- `invalid_idle_timeout_seconds`: A nonzero `idleTimeoutSeconds` is outside the range of 60 to 86400 (24 hours).\n",
+            "description": "The request is invalid.\n\n- `invalid_snapshot_name`: `snapshotName` is malformed.\n- Both `snapshotId` and `snapshotName` are provided. No error code is returned.\n- `invalid_sandbox_name`: `name` exceeds 64 characters or starts with `sbx-`.\n- `sandbox_group_limit_reached`: The workspace has no default sandbox group and has reached its sandbox group limit.\n- `invalid_sandbox_plan`: The plan is not supported. The error message lists accepted plans.\n- `invalid_timeout_seconds`: A nonzero `timeoutSeconds` is outside the range of 60 to the workspace's maximum, which defaults to 2592000 (30 days).\n- `invalid_idle_timeout_seconds`: A nonzero `idleTimeoutSeconds` is outside the range of 60 to 86400 (24 hours).\n- `invalid_port`: `exposed_ports` lists more than 10 ports, or an entry has a protocol other than `tcp`, a missing port or one outside 1-65535, or a port that another entry repeats.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -22242,7 +22732,7 @@
     "/sandbox-groups": {
       "post": {
         "summary": "Create sandbox group",
-        "description": "Create a sandbox group. The first group in a workspace becomes its default.",
+        "description": "Create a sandbox group. The first group created outside an environment becomes the workspace's default.",
         "operationId": "create-sandbox-group",
         "tags": [
           "Sandboxes"
@@ -22561,7 +23051,10 @@
                                 "1c-2g",
                                 "2c-4g",
                                 "4c-8g",
-                                "8c-16g"
+                                "8c-16g",
+                                "16c-32g",
+                                "32c-64g",
+                                "32c-128g"
                               ],
                               "x-enum-varnames": [
                                 "Starter",
@@ -22570,7 +23063,10 @@
                                 "SandboxPlan1c2g",
                                 "SandboxPlan2c4g",
                                 "SandboxPlan4c8g",
-                                "SandboxPlan8c16g"
+                                "SandboxPlan8c16g",
+                                "SandboxPlan16c32g",
+                                "SandboxPlan32c64g",
+                                "SandboxPlan32c128g"
                               ],
                               "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                             },
@@ -22653,7 +23149,39 @@
                     },
                     {
                       "type": "object",
-                      "properties": {}
+                      "properties": {
+                        "exposedPorts": {
+                          "description": "The exposed ports and their URLs, present when the workspace can use sandbox ingress.",
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "protocol",
+                              "port",
+                              "url"
+                            ],
+                            "properties": {
+                              "protocol": {
+                                "type": "string",
+                                "enum": [
+                                  "tcp"
+                                ],
+                                "description": "The transport protocol. Only TCP is supported."
+                              },
+                              "port": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 65535
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri",
+                                "description": "The HTTPS URL for the exposed port."
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   ]
                 }
@@ -22677,6 +23205,368 @@
           },
           "503": {
             "$ref": "#/components/responses/503ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/sandboxes/{sandboxId}/ports": {
+      "parameters": [
+        {
+          "name": "sandboxId",
+          "in": "path",
+          "required": true,
+          "description": "The ID of the sandbox.",
+          "schema": {
+            "description": "The ID of the sandbox.",
+            "type": "string",
+            "pattern": "^sbx-[0-9a-v]{25}$",
+            "example": "sbx-1cd4gcph1rs3idesc73a2b2mg"
+          }
+        },
+        {
+          "name": "ownerId",
+          "in": "query",
+          "required": false,
+          "description": "The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List exposed sandbox ports",
+        "description": "List configured public ports and their HTTPS URLs. Returns an empty array if no ports are exposed.",
+        "operationId": "list-sandbox-ports",
+        "tags": [
+          "Sandboxes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Configured port exposures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "protocol",
+                      "port",
+                      "url"
+                    ],
+                    "properties": {
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "tcp"
+                        ],
+                        "description": "The transport protocol. Only TCP is supported."
+                      },
+                      "port": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The HTTPS URL for the exposed port."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "404": {
+            "description": "The sandbox is unavailable, or the workspace can't use sandbox ingress.\n\n- `sandbox_ingress_not_found`: The sandbox doesn't exist, has terminated, isn't visible to the caller, or its workspace can't use sandbox ingress.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
+          "500": {
+            "$ref": "#/components/responses/500InternalServerError"
+          }
+        }
+      }
+    },
+    "/sandboxes/{sandboxId}/ports/{port}": {
+      "parameters": [
+        {
+          "name": "sandboxId",
+          "in": "path",
+          "required": true,
+          "description": "The ID of the sandbox.",
+          "schema": {
+            "description": "The ID of the sandbox.",
+            "type": "string",
+            "pattern": "^sbx-[0-9a-v]{25}$",
+            "example": "sbx-1cd4gcph1rs3idesc73a2b2mg"
+          }
+        },
+        {
+          "name": "ownerId",
+          "in": "query",
+          "required": false,
+          "description": "The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "port",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          }
+        }
+      ],
+      "get": {
+        "summary": "Retrieve an exposed sandbox port",
+        "description": "Return the configured HTTPS URL without changing exposure or checking application readiness.",
+        "operationId": "retrieve-sandbox-port",
+        "tags": [
+          "Sandboxes"
+        ],
+        "responses": {
+          "200": {
+            "description": "The configured port exposure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "protocol",
+                    "port",
+                    "url"
+                  ],
+                  "properties": {
+                    "protocol": {
+                      "type": "string",
+                      "enum": [
+                        "tcp"
+                      ],
+                      "description": "The transport protocol. Only TCP is supported."
+                    },
+                    "port": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 65535
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "The HTTPS URL for the exposed port."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The port is outside the supported range.\n\n- `invalid_port`: The port is outside 1-65535.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "404": {
+            "description": "The sandbox is unavailable, or the port isn't exposed.\n\n- `sandbox_ingress_not_found`: The sandbox doesn't exist, has terminated, isn't visible to the caller, or its workspace can't use sandbox ingress.\n- `port_not_exposed`: The port isn't exposed.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
+          "500": {
+            "$ref": "#/components/responses/500InternalServerError"
+          }
+        }
+      },
+      "put": {
+        "summary": "Expose a sandbox port",
+        "description": "Expose a port publicly. Works while the sandbox is creating, running, resuming, suspending or suspended; a sandbox without a running VM applies the port when it starts. Returns the same URL if already exposed. Changes propagate asynchronously. Render does not check application readiness.",
+        "operationId": "expose-sandbox-port",
+        "tags": [
+          "Sandboxes"
+        ],
+        "responses": {
+          "200": {
+            "description": "The configured port and its HTTPS URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "protocol",
+                    "port",
+                    "url"
+                  ],
+                  "properties": {
+                    "protocol": {
+                      "type": "string",
+                      "enum": [
+                        "tcp"
+                      ],
+                      "description": "The transport protocol. Only TCP is supported."
+                    },
+                    "port": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 65535
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "The HTTPS URL for the exposed port."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The port is outside the supported range.\n\n- `invalid_port`: The port is outside 1-65535.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "404": {
+            "description": "The sandbox is unavailable, or the workspace can't use sandbox ingress.\n\n- `sandbox_ingress_not_found`: The sandbox doesn't exist, has terminated, isn't visible to the caller, or its workspace can't use sandbox ingress.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The port limit was reached, the sandbox group is suspended, or the sandbox has errored.\n\n- `port_limit_exceeded`: The sandbox already exposes as many ports as its limit allows. The response includes `limit` and `usage`. Hide a port before exposing another.\n- `sandbox_group_suspended`: The sandbox group is suspended.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
+          "500": {
+            "$ref": "#/components/responses/500InternalServerError"
+          },
+          "503": {
+            "description": "The port configuration could not be applied or confirmed.\n\n- `port_routing_unavailable`: The routing change failed or couldn't be confirmed. Retry the request.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hide a sandbox port",
+        "description": "Hide a configured port without waking a suspended sandbox. Ports are hidden by default. Works in any status but errored. Succeeds if the port is already closed. While the sandbox has a running VM, returns only after routing to the port is revoked and its open connections, including WebSockets and streaming responses, are disconnected. If that can't be confirmed, the port stays closed and the request fails with a 503; retrying confirms again.",
+        "operationId": "hide-sandbox-port",
+        "tags": [
+          "Sandboxes"
+        ],
+        "responses": {
+          "204": {
+            "description": "The port is closed and its connections are disconnected."
+          },
+          "400": {
+            "description": "The port is outside the supported range.\n\n- `invalid_port`: The port is outside 1-65535.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/403Forbidden"
+          },
+          "404": {
+            "description": "The sandbox is unavailable, or the workspace can't use sandbox ingress.\n\n- `sandbox_ingress_not_found`: The sandbox doesn't exist, has terminated, isn't visible to the caller, or its workspace can't use sandbox ingress.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/409Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/429RateLimit"
+          },
+          "500": {
+            "$ref": "#/components/responses/500InternalServerError"
+          },
+          "503": {
+            "description": "The port configuration could not be applied or confirmed.\n\n- `port_routing_unavailable`: The routing change failed or couldn't be confirmed. Retry the request.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
           }
         }
       }
@@ -23244,7 +24134,10 @@
                             "1c-2g",
                             "2c-4g",
                             "4c-8g",
-                            "8c-16g"
+                            "8c-16g",
+                            "16c-32g",
+                            "32c-64g",
+                            "32c-128g"
                           ],
                           "x-enum-varnames": [
                             "Starter",
@@ -23253,7 +24146,10 @@
                             "SandboxPlan1c2g",
                             "SandboxPlan2c4g",
                             "SandboxPlan4c8g",
-                            "SandboxPlan8c16g"
+                            "SandboxPlan8c16g",
+                            "SandboxPlan16c32g",
+                            "SandboxPlan32c64g",
+                            "SandboxPlan32c128g"
                           ],
                           "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                         },
@@ -23763,7 +24659,7 @@
       },
       "post": {
         "summary": "Create sandbox group credential",
-        "description": "Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. Requires an admin. You assign the credential ID.\n\nEach group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata.\n\nThe response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox.\n",
+        "description": "Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. You assign the credential ID.\n\nEach group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata.\n\nThe response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox.\n",
         "operationId": "create-sandbox-group-credential",
         "tags": [
           "Sandboxes"
@@ -24854,7 +25750,7 @@
       },
       "post": {
         "summary": "Create sandbox build",
-        "description": "Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.\n\nIf the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.\n",
+        "description": "Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox.\n\nRender preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image.\n\nIf the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build.\n",
         "operationId": "create-sandbox-build",
         "tags": [
           "Sandboxes"
@@ -25504,7 +26400,10 @@
                             "1c-2g",
                             "2c-4g",
                             "4c-8g",
-                            "8c-16g"
+                            "8c-16g",
+                            "16c-32g",
+                            "32c-64g",
+                            "32c-128g"
                           ],
                           "x-enum-varnames": [
                             "Starter",
@@ -25513,7 +26412,10 @@
                             "SandboxPlan1c2g",
                             "SandboxPlan2c4g",
                             "SandboxPlan4c8g",
-                            "SandboxPlan8c16g"
+                            "SandboxPlan8c16g",
+                            "SandboxPlan16c32g",
+                            "SandboxPlan32c64g",
+                            "SandboxPlan32c128g"
                           ],
                           "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                         },
@@ -26335,6 +27237,9 @@
             "disk_updated",
             "disk_deleted",
             "disk_snapshot_restored",
+            "edge_cache_disabled",
+            "edge_cache_enabled",
+            "edge_cache_purged",
             "service_disk_usage_high",
             "service_disk_usage_recovered",
             "image_pull_failed",
@@ -26361,7 +27266,35 @@
             "zero_downtime_redeploy_ended",
             "zero_downtime_redeploy_started",
             "auto_deploy_disabled",
-            "auto_deploy_enabled"
+            "auto_deploy_enabled",
+            "workflow_version_ended",
+            "postgres_available",
+            "postgres_backup_completed",
+            "postgres_backup_failed",
+            "postgres_backup_started",
+            "postgres_cluster_leader_changed",
+            "postgres_connection_pool_changed",
+            "postgres_connection_pool_enabled_changed",
+            "postgres_created",
+            "postgres_disk_size_changed",
+            "postgres_disk_autoscaling_enabled_changed",
+            "postgres_ha_status_changed",
+            "postgres_restarted",
+            "postgres_unavailable",
+            "postgres_upgrade_failed",
+            "postgres_upgrade_started",
+            "postgres_upgrade_succeeded",
+            "postgres_restore_failed",
+            "postgres_restore_succeeded",
+            "postgres_read_replicas_changed",
+            "postgres_pitr_checkpoint_started",
+            "postgres_pitr_checkpoint_failed",
+            "postgres_pitr_checkpoint_completed",
+            "postgres_read_replica_stale",
+            "postgres_wal_archive_failed",
+            "key_value_available",
+            "key_value_config_restart",
+            "key_value_unhealthy"
           ]
         }
       }
@@ -26753,6 +27686,95 @@
           }
         }
       },
+      "scheduleWithCursor": {
+        "type": "object",
+        "required": [
+          "schedule",
+          "cursor"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "object",
+            "description": "A cron schedule that runs a task or flow with saved input.",
+            "required": [
+              "id",
+              "workflowId",
+              "taskName",
+              "name",
+              "cronExpression",
+              "input",
+              "createdAt",
+              "updatedAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "sch-d0hp8fs9c44c73a6f1qg"
+              },
+              "workflowId": {
+                "type": "string",
+                "example": "wfl-d0hp8fs9c44c73a6f1qg"
+              },
+              "taskName": {
+                "type": "string",
+                "example": "nightly-ingest"
+              },
+              "name": {
+                "type": "string",
+                "example": "Nightly ingest"
+              },
+              "description": {
+                "type": "string"
+              },
+              "cronExpression": {
+                "type": "string",
+                "description": "A standard five-field cron expression: minute, hour, day of month, month, and day of week. Evaluated in UTC.",
+                "example": "23 1 * * *"
+              },
+              "input": {
+                "description": "Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters).",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {},
+                    "description": "Positional arguments passed to the task function"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Named parameters passed to the task function as keyword arguments"
+                  }
+                ]
+              },
+              "nextRunAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the schedule next runs. Absent if it has no future run."
+              },
+              "lastDispatchError": {
+                "type": "string",
+                "description": "Why the schedule most recently failed to start a run."
+              },
+              "lastDispatchErrorAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the schedule most recently failed to start a run."
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "cursor": {
+            "$ref": "#/components/schemas/cursor"
+          }
+        }
+      },
       "taskWithCursor": {
         "type": "object",
         "required": [
@@ -26785,6 +27807,21 @@
                 "type": "string"
               }
             }
+          },
+          "cursor": {
+            "$ref": "#/components/schemas/cursor"
+          }
+        }
+      },
+      "envGroupWithCursor": {
+        "type": "object",
+        "required": [
+          "envGroup",
+          "cursor"
+        ],
+        "properties": {
+          "envGroup": {
+            "$ref": "#/components/schemas/envGroupMeta"
           },
           "cursor": {
             "$ref": "#/components/schemas/cursor"
@@ -29188,7 +30225,8 @@
                 "type": "string",
                 "format": "date-time"
               }
-            }
+            },
+            "nullable": true
           },
           "image": {
             "description": "Image information used when creating the deploy. Not present for Git-backed deploys",
@@ -29413,12 +30451,23 @@
           "sandbox_group_suspended",
           "sandbox_group_limit_reached",
           "default_sandbox_group_not_deletable",
+          "default_sandbox_group_not_allowed_in_environment",
           "invalid_sandbox_plan",
           "invalid_timeout_seconds",
           "invalid_idle_timeout_seconds",
           "build_source_region_mismatch",
           "image_in_use",
-          "repo_in_use"
+          "repo_in_use",
+          "invalid_port",
+          "sandbox_ingress_not_found",
+          "port_not_exposed",
+          "port_limit_exceeded",
+          "port_routing_unavailable",
+          "logical_replication_unavailable",
+          "replication_slot_limit_reached",
+          "logical_replication_operation_in_progress",
+          "maintenance_in_progress",
+          "shared_filesystem_in_use"
         ],
         "x-enum-varnames": [
           "ErrorCodeInsufficientTokenScope",
@@ -29451,12 +30500,23 @@
           "ErrorCodeSandboxGroupSuspended",
           "ErrorCodeSandboxGroupLimitReached",
           "ErrorCodeDefaultSandboxGroupNotDeletable",
+          "ErrorCodeDefaultSandboxGroupNotAllowedInEnvironment",
           "ErrorCodeInvalidSandboxPlan",
           "ErrorCodeInvalidTimeoutSeconds",
           "ErrorCodeInvalidIdleTimeoutSeconds",
           "ErrorCodeBuildSourceRegionMismatch",
           "ErrorCodeImageInUse",
-          "ErrorCodeRepoInUse"
+          "ErrorCodeRepoInUse",
+          "ErrorCodeInvalidPort",
+          "ErrorCodeSandboxIngressNotFound",
+          "ErrorCodePortNotExposed",
+          "ErrorCodePortLimitExceeded",
+          "ErrorCodePortRoutingUnavailable",
+          "ErrorCodeLogicalReplicationUnavailable",
+          "ErrorCodeReplicationSlotLimitReached",
+          "ErrorCodeLogicalReplicationOperationInProgress",
+          "ErrorCodeMaintenanceInProgress",
+          "ErrorCodeSharedFilesystemInUse"
         ],
         "x-enum-descriptions": [
           "The scoped API token does not satisfy the endpoint's minimum scope requirements.",
@@ -29489,12 +30549,23 @@
           "A create, connect, or snapshot request named a sandbox whose group is suspended.",
           "A sandbox group create, or a sandbox create that needs a new default group, for an owner already at its sandbox group limit.",
           "A delete of the owner's default sandbox group.",
+          "A set-default or move that would leave the owner's default sandbox group in an environment.",
           "A sandbox create asked for a plan that does not exist or is not offered.",
           "A sandbox create asked for a timeoutSeconds below 0 or above the maximum.",
           "A sandbox create asked for an idleTimeoutSeconds other than 0 or outside the allowed range.",
           "A service create or update linked a git-backed Build Source in a different region than the service.",
           "A sandbox image delete named a build that sandboxes or snapshots still boot from; the message lists them.",
-          "A hosted repo delete failed because services, cron jobs, Workflows, Build Sources or Blueprints still build from the repo."
+          "A hosted repo delete failed because services, cron jobs, Workflows, Build Sources or Blueprints still build from the repo.",
+          "A sandbox port request named a port outside 1-65535 or an invalid port configuration.",
+          "A sandbox port request named a sandbox that is missing, terminated, or unavailable to the caller, or whose workspace can't use sandbox ingress.",
+          "A sandbox port lookup named a port that is not exposed.",
+          "A sandbox port request would expose more ports than the limit; the response includes limit and usage.",
+          "A sandbox port change could not be applied or confirmed; the request can be retried.",
+          "A logical replication request for a Postgres database that can't use logical replication; the message lists the reasons.",
+          "A replication slot create on a Postgres database that already has as many slots as its plan allows.",
+          "A logical replication change requested while a different one is running on the same Postgres database.",
+          "A change refused because a maintenance is running on the resource; retry after it finishes.",
+          "A shared filesystem delete failed because the shared filesystem is currently mounted."
         ]
       },
       "pullRequestPreviewsEnabled": {
@@ -30344,6 +31415,7 @@
             "$ref": "#/components/schemas/networkIsolationEnabled"
           },
           "ipAllowList": {
+            "description": "IP allow list for this environment. Available to Enterprise and Scale workspaces.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/cidrBlockAndDescription"
@@ -30371,6 +31443,7 @@
             "$ref": "#/components/schemas/networkIsolationEnabled"
           },
           "ipAllowList": {
+            "description": "IP allow list for this environment. Available to Enterprise and Scale workspaces.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/cidrBlockAndDescription"
@@ -30406,6 +31479,7 @@
             "$ref": "#/components/schemas/protectedStatus"
           },
           "ipAllowList": {
+            "description": "IP allow list for this environment. Available to Enterprise and Scale workspaces.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/cidrBlockAndDescription"
@@ -31434,6 +32508,7 @@
           "16",
           "17",
           "18",
+          "19",
           "10"
         ]
       },
@@ -31568,7 +32643,10 @@
                       "1c-2g",
                       "2c-4g",
                       "4c-8g",
-                      "8c-16g"
+                      "8c-16g",
+                      "16c-32g",
+                      "32c-64g",
+                      "32c-128g"
                     ],
                     "x-enum-varnames": [
                       "Starter",
@@ -31577,7 +32655,10 @@
                       "SandboxPlan1c2g",
                       "SandboxPlan2c4g",
                       "SandboxPlan4c8g",
-                      "SandboxPlan8c16g"
+                      "SandboxPlan8c16g",
+                      "SandboxPlan16c32g",
+                      "SandboxPlan32c64g",
+                      "SandboxPlan32c128g"
                     ],
                     "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                   },
@@ -31805,7 +32886,10 @@
                       "1c-2g",
                       "2c-4g",
                       "4c-8g",
-                      "8c-16g"
+                      "8c-16g",
+                      "16c-32g",
+                      "32c-64g",
+                      "32c-128g"
                     ],
                     "x-enum-varnames": [
                       "Starter",
@@ -31814,7 +32898,10 @@
                       "SandboxPlan1c2g",
                       "SandboxPlan2c4g",
                       "SandboxPlan4c8g",
-                      "SandboxPlan8c16g"
+                      "SandboxPlan8c16g",
+                      "SandboxPlan16c32g",
+                      "SandboxPlan32c64g",
+                      "SandboxPlan32c128g"
                     ],
                     "description": "The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated."
                   },
@@ -32204,6 +33291,9 @@
                   "disk_updated",
                   "disk_deleted",
                   "disk_snapshot_restored",
+                  "edge_cache_disabled",
+                  "edge_cache_enabled",
+                  "edge_cache_purged",
                   "service_disk_usage_high",
                   "service_disk_usage_recovered",
                   "image_pull_failed",
@@ -32230,7 +33320,35 @@
                   "zero_downtime_redeploy_ended",
                   "zero_downtime_redeploy_started",
                   "auto_deploy_disabled",
-                  "auto_deploy_enabled"
+                  "auto_deploy_enabled",
+                  "workflow_version_ended",
+                  "postgres_available",
+                  "postgres_backup_completed",
+                  "postgres_backup_failed",
+                  "postgres_backup_started",
+                  "postgres_cluster_leader_changed",
+                  "postgres_connection_pool_changed",
+                  "postgres_connection_pool_enabled_changed",
+                  "postgres_created",
+                  "postgres_disk_size_changed",
+                  "postgres_disk_autoscaling_enabled_changed",
+                  "postgres_ha_status_changed",
+                  "postgres_restarted",
+                  "postgres_unavailable",
+                  "postgres_upgrade_failed",
+                  "postgres_upgrade_started",
+                  "postgres_upgrade_succeeded",
+                  "postgres_restore_failed",
+                  "postgres_restore_succeeded",
+                  "postgres_read_replicas_changed",
+                  "postgres_pitr_checkpoint_started",
+                  "postgres_pitr_checkpoint_failed",
+                  "postgres_pitr_checkpoint_completed",
+                  "postgres_read_replica_stale",
+                  "postgres_wal_archive_failed",
+                  "key_value_available",
+                  "key_value_config_restart",
+                  "key_value_unhealthy"
                 ]
               },
               "details": {
@@ -32436,6 +33554,15 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "description": "The instance's state. One of `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED` or `UNKNOWN`.",
+            "example": "RUNNING"
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether the instance is passing its readiness checks."
           }
         }
       },
@@ -32686,21 +33813,6 @@
             "$ref": "#/components/schemas/cursor"
           }
         }
-      },
-      "envGroupWithCursor": {
-        "type": "object",
-        "required": [
-          "envGroup",
-          "cursor"
-        ],
-        "properties": {
-          "envGroup": {
-            "$ref": "#/components/schemas/envGroupMeta"
-          },
-          "cursor": {
-            "$ref": "#/components/schemas/cursor"
-          }
-        }
       }
     },
     "responses": {
@@ -32725,7 +33837,7 @@
         }
       },
       "400TaskRunMetricsBadRequest": {
-        "description": "The request could not be understood by the server. The error body's\noptional `code` field identifies specific failures that clients can\nhandle machine-readably.\n\nError codes:\n- `multiple_regions`: the queried resources span more than one region\n",
+        "description": "The request could not be understood by the server. The error body's\noptional `code` field identifies specific failures that clients can\nhandle machine-readably.\n\nError codes:\n- `multiple_regions`: the queried resources span more than one region\n- `too_many_resources`: more than 500 resources were queried (`/metrics/task-runs-completed` only)\n",
         "content": {
           "application/json": {
             "schema": {
@@ -33089,7 +34201,8 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "nullable": true
             }
           }
         }
