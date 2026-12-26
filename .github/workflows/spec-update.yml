@@ -111,7 +111,8 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
 
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')" ]; then
-            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+            gh pr edit "$BRANCH" \
+              --title "Regenerate from render-openapi $LATEST" --body-file "$RUNNER_TEMP/body.md"
           else
             gh pr create --base main --head "$BRANCH" \
               --title "Regenerate from render-openapi $LATEST" --body-file "$RUNNER_TEMP/body.md"
