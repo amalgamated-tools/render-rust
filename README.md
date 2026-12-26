@@ -12,7 +12,7 @@ hand-written layer adds bearer-token setup.
 
 ## Requirements
 
-- Rust 1.85 or later
+- Rust 1.88 or later
 - An async runtime such as Tokio
 
 ## Installation
